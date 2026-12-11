@@ -31,13 +31,23 @@ function vaultPluginDir() {
 
 const outDir = toVault ? vaultPluginDir() : ".";
 
+/** Copies a file into the vault; skips it if it's briefly missing (e.g. mid `git checkout`). */
+function copyIfPresent(f) {
+	try {
+		fs.copyFileSync(f, path.join(outDir, f));
+		return true;
+	} catch {
+		return false;
+	}
+}
+
 /** Copies manifest.json and styles.css next to main.js after every build. */
 const copyAssets = {
 	name: "copy-assets",
 	setup(build) {
 		build.onEnd(() => {
 			if (outDir === ".") return;
-			for (const f of ["manifest.json", "styles.css"]) fs.copyFileSync(f, path.join(outDir, f));
+			for (const f of ["manifest.json", "styles.css"]) copyIfPresent(f);
 			console.log(`[vault-wrapped] built into ${outDir}`);
 		});
 	},
@@ -74,8 +84,7 @@ if (prod) {
 	if (outDir !== ".") {
 		for (const f of ["manifest.json", "styles.css"]) {
 			fs.watchFile(f, { interval: 300 }, () => {
-				fs.copyFileSync(f, path.join(outDir, f));
-				console.log(`[vault-wrapped] copied ${f}`);
+				if (copyIfPresent(f)) console.log(`[vault-wrapped] copied ${f}`);
 			});
 		}
 	}

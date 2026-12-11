@@ -1,0 +1,11 @@
+name: Card idea
+description: Suggest a new card, roast or badge
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The card
+      description: What would it say? What data from the vault would it use?
+    validations:
+      required: true

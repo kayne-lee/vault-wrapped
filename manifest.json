@@ -1,10 +1,10 @@
 {
-  "id": "vault-wrapped",
-  "name": "Vault Wrapped",
-  "version": "0.1.0",
-  "minAppVersion": "1.5.7",
-  "description": "Your year in notes as playful, shareable cards: streaks, top notes, your writing hour, gentle roasts and your note personality.",
-  "author": "Kayne Lee",
-  "authorUrl": "https://github.com/kayne-lee",
-  "isDesktopOnly": false
+	"id": "vault-wrapped",
+	"name": "Vault Wrapped",
+	"version": "0.1.0",
+	"minAppVersion": "1.5.7",
+	"description": "Your year in notes as playful, shareable cards: streaks, top notes, your writing hour, gentle roasts and your note personality.",
+	"author": "Kayne Lee",
+	"authorUrl": "https://github.com/kayne-lee",
+	"isDesktopOnly": false
 }

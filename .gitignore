@@ -1,7 +1,14 @@
+# Dependencies and build output
 node_modules/
 main.js
 *.js.map
+scripts/preview/preview.js
+
+# Local only
+.env
+.claude/
 .DS_Store
 data.json
-.env
-scripts/preview/preview.js
+marketing/
+scripts/demo/demo.js
+scripts/demo/encoder.js

@@ -83,6 +83,11 @@ export class StoryPlayer {
 		this.current?.mounted?.destroy?.();
 	}
 
+	/** Jumps straight to a card, e.g. for the demo recording. */
+	goTo(index: number) {
+		if (index >= 0 && index < this.cards.length && index !== this.index) this.show(index, index > this.index ? 1 : -1);
+	}
+
 	next(origin?: { x: number; y: number }) {
 		if (this.current?.mounted?.onTap?.()) return;
 		if (this.index < this.cards.length - 1) this.show(this.index + 1, 1, origin);
