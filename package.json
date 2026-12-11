@@ -1,0 +1,25 @@
+{
+  "name": "vault-wrapped",
+  "version": "0.1.0",
+  "description": "Your year in Obsidian as playful, shareable cards.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "dev:vault": "node esbuild.config.mjs --vault",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "keywords": ["obsidian", "plugin", "wrapped", "year-in-review"],
+  "author": "Kayne Lee",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.16.0",
+    "tslib": "^2.8.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  }
+}
