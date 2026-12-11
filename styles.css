@@ -1,1 +1,8 @@
 /* Vault Wrapped styles. The story viewer styles land with roadmap PR 3. */
+
+.vault-wrapped-debug {
+	max-height: 60vh;
+	overflow: auto;
+	font-size: var(--font-smaller);
+	user-select: text;
+}
