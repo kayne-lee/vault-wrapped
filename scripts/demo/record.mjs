@@ -5,7 +5,7 @@
 // Drives your installed Google Chrome headlessly (no browser download), plays
 // the story with sample stats, captures frames over the DevTools screencast,
 // and encodes them to MP4 inside Chrome with WebCodecs (no ffmpeg needed).
-// Writes marketing/vault-wrapped-demo.mp4 and docs/images/*.png.
+// Writes marketing/year-in-notes-demo.mp4 and docs/images/*.png.
 import { createServer } from "node:http";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
@@ -98,8 +98,8 @@ try {
 	}
 	const mp4 = Buffer.from(await enc.evaluate(() => window.encoder.finish()), "base64");
 	await mkdir("marketing", { recursive: true });
-	await writeFile("marketing/vault-wrapped-demo.mp4", mp4);
-	console.log(`marketing/vault-wrapped-demo.mp4 (${codec}, ${(total / FPS).toFixed(1)} s, ${(mp4.length / 1e6).toFixed(1)} MB, ${(frames.length / duration).toFixed(0)} captured fps)`);
+	await writeFile("marketing/year-in-notes-demo.mp4", mp4);
+	console.log(`marketing/year-in-notes-demo.mp4 (${codec}, ${(total / FPS).toFixed(1)} s, ${(mp4.length / 1e6).toFixed(1)} MB, ${(frames.length / duration).toFixed(0)} captured fps)`);
 } finally {
 	await browser.close();
 	server.close();

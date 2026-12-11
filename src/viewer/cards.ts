@@ -1,4 +1,4 @@
-import type { VaultWrappedSettings } from "../settings";
+import type { YearInNotesSettings } from "../settings";
 import type { VaultStats } from "../stats/types";
 import { burstFrom, confetti, countUp, isStatic } from "./anim";
 import { ARCHETYPES, bookComparison, fmt, hourLabel, hourQuip, shortDate, streakQuip } from "./copy";
@@ -16,13 +16,13 @@ export interface Chapter {
 }
 
 export const CHAPTERS: Record<Exclude<ChapterId, "personality">, Chapter> = {
-	intro: { label: "Vault Wrapped", bg: "#241F4D", bg2: "#14112E", ink: "#F3F0FF", accent: "#FFD23F", doodles: ["✦", "●", "✶"] },
+	intro: { label: "Year in Notes", bg: "#241F4D", bg2: "#14112E", ink: "#F3F0FF", accent: "#FFD23F", doodles: ["✦", "●", "✶"] },
 	big: { label: "The big picture", bg: "#6C3CF0", bg2: "#4320B8", ink: "#FFFFFF", accent: "#FFD23F", doodles: ["✦", "✶", "✦"] },
 	habits: { label: "Your habits", bg: "#FF8A2A", bg2: "#F2541B", ink: "#231433", accent: "#FFF3C4", doodles: ["●", "◆", "●"] },
 	hits: { label: "Your top hits", bg: "#2BD1BE", bg2: "#0E9C9A", ink: "#062A2C", accent: "#FFD23F", doodles: ["♪", "★", "♫"] },
 	roast: { label: "The roast", bg: "#FF5C96", bg2: "#E0307A", ink: "#2A0A1A", accent: "#FFF3C4", doodles: ["?", "!", "✕"] },
-	finale: { label: "Vault Wrapped", bg: "#FFD23F", bg2: "#FFAE1A", ink: "#1A1433", accent: "#FFFFFF", doodles: ["✦", "★", "✶"] },
-	outro: { label: "Vault Wrapped", bg: "#241F4D", bg2: "#14112E", ink: "#F3F0FF", accent: "#FFD23F", doodles: ["✦", "●", "✶"] },
+	finale: { label: "Year in Notes", bg: "#FFD23F", bg2: "#FFAE1A", ink: "#1A1433", accent: "#FFFFFF", doodles: ["✦", "★", "✶"] },
+	outro: { label: "Year in Notes", bg: "#241F4D", bg2: "#14112E", ink: "#F3F0FF", accent: "#FFD23F", doodles: ["✦", "●", "✶"] },
 };
 
 /** Confetti colors that read on every chapter background. */
@@ -30,7 +30,7 @@ const PARTY = ["#FFD23F", "#FF5C96", "#2BD1BE", "#6C3CF0", "#FF8A2A", "#FFFFFF"]
 
 export interface CardCtx {
 	stats: VaultStats;
-	settings: VaultWrappedSettings;
+	settings: YearInNotesSettings;
 }
 
 export interface MountedCard {
@@ -101,7 +101,7 @@ export const CARDS: CardDef[] = [
 		render(el, { stats }) {
 			kicker(el, "Hmm");
 			el.createDiv({ cls: "vw-title", text: `No new notes in ${stats.year} yet.` });
-			line(el, "Write a few notes and come back. Your Wrapped will be waiting.");
+			line(el, "Write a few notes and come back. Your year in notes will be waiting.");
 		},
 	},
 	{

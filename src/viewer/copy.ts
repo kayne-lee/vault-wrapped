@@ -83,6 +83,6 @@ export function sharePost(stats: VaultStats): string {
 	if (stats.totals.wordsThisYear > 0) lines.push(`✍️ ${fmt(stats.totals.wordsThisYear)} words`);
 	if (stats.totals.notesBorn > 0) lines.push(`🌱 ${fmt(stats.totals.notesBorn)} new notes`);
 	if (stats.streak.longest >= 2) lines.push(`🔥 ${stats.streak.longest}-day streak`);
-	lines.push(`${a.glyph} ${a.name}`, "", "#VaultWrapped");
+	lines.push(`${a.glyph} ${a.name}`, "", "#YearInNotes");
 	return lines.join("\n");
 }

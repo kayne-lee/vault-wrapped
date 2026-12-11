@@ -1,6 +1,6 @@
 {
-  "name": "vault-wrapped",
-  "version": "0.1.0",
+  "name": "year-in-notes",
+  "version": "0.1.1",
   "description": "Your year in Obsidian as playful, shareable cards.",
   "main": "main.js",
   "private": true,
@@ -17,7 +17,7 @@
   "keywords": [
     "obsidian",
     "plugin",
-    "wrapped",
+    "recap",
     "year-in-review"
   ],
   "author": "Kayne Lee",
@@ -37,10 +37,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/kayne-lee/vault-wrapped.git"
+    "url": "https://github.com/kayne-lee/year-in-notes.git"
   },
-  "homepage": "https://github.com/kayne-lee/vault-wrapped#readme",
+  "homepage": "https://github.com/kayne-lee/year-in-notes#readme",
   "bugs": {
-    "url": "https://github.com/kayne-lee/vault-wrapped/issues"
+    "url": "https://github.com/kayne-lee/year-in-notes/issues"
   }
 }

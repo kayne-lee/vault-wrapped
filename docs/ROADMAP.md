@@ -1,4 +1,4 @@
-# Vault Wrapped: Roadmap
+# Year in Notes: Roadmap
 
 Built as a stack of small PRs, each squash-merged into `main`. Every PR leaves
 the plugin in a state you can load in a real vault (`npm run dev:vault`, see the
@@ -10,7 +10,7 @@ Target dates follow the [PRD](PRD.md) §10 launch plan. ✅ = merged, 🚧 = PR 
 
 | # | PR | What you can try after it lands |
 |---|---|---|
-| 1 ✅ | **Plugin scaffold** — manifest, esbuild, TypeScript, lint, MIT license, settings tab, dev script that installs into a vault | Plugin shows in Settings → Community plugins; command "Open my 2026 Wrapped" opens a placeholder |
+| 1 ✅ | **Plugin scaffold** — manifest, esbuild, TypeScript, lint, MIT license, settings tab, dev script that installs into a vault | Plugin shows in Settings → Community plugins; command "Open my 2026 in notes" opens a placeholder |
 | 2 ✅ | **Stats engine** — collect notes from the vault + metadata cache in batches, compute stats as pure functions, unit tests, folder exclusions, per-vault cache | Command "Show raw stats (debug)" shows the computed stats as JSON so you can sanity-check the numbers |
 | 3 ✅ | **Story viewer + first 8 cards** — full-screen viewer, progress bars, tap/arrow navigation, count-up and reveal animations, chapter gradients. Cards: Big Number, Notes Born, Streak, Writing Hour, Top Note, Top Genres, Untitled Club, Personality | The actual Wrapped experience, end to end |
 | 3b ✅ | **Motion pass** — chapter color wipes, card deals, staggered entrances, count-up punch + confetti, ambient shapes, per-card props (falling digits, streak tiles, crown, ghosts), drumroll + flip + shine reveal, outro confetti rain; playable story mode in the preview | Same cards, a lot more fun |
@@ -19,9 +19,9 @@ Target dates follow the [PRD](PRD.md) §10 launch plan. ✅ = merged, 🚧 = PR 
 
 | # | PR | Notes |
 |---|---|---|
-| 4 🚧 | **Export** — Save image / Copy image per card with `html-to-image`, 1080×1920 and 1080×1350 formats, footer mark, saved into `Wrapped 2026/` | The growth loop |
+| 4 🚧 | **Export** — Save image / Copy image per card with `html-to-image`, 1080×1920 and 1080×1350 formats, footer mark, saved into `Year in Notes 2026/` | The growth loop |
 | 5 🚧 | **Privacy** — "Hide note titles" (on by default for exports) ✅ and "Roasts" toggle ✅ ship with #5; the secret-word filter lands with Word of the Year (PR 10) | Must land before any public release |
-| 6 🚧 | **Summary collage + finale** — 1080×1350 collage, "Share your Wrapped" copy, "See you in 2027" + Set a goal note | The card people post |
+| 6 🚧 | **Summary collage + finale** — 1080×1350 collage, "Share on X" copy, "See you in 2027" + Set a goal note | The card people post |
 
 ## Milestone 3: Beta release (Dec 17–18)
 
@@ -44,7 +44,7 @@ Target dates follow the [PRD](PRD.md) §10 launch plan. ✅ = merged, 🚧 = PR 
 
 ## Launch checklist (outside the code)
 
-- [ ] Decide the name (PRD §13: Vault Wrapped vs Year in Notes / Vault Rewind). Changing the plugin `id` after the directory submission is painful, so decide before PR 8.
+- [x] Name: **Year in Notes** (`year-in-notes`). "Vault Wrapped" was taken in the directory, and it leaned on Spotify's term
 - [ ] 15-second screen recording: personality reveal → 5 fast cards → collage.
 - [ ] X thread draft, link in first reply; r/ObsidianMD and Obsidian Discord posts.
 - [ ] BRAT install instructions in the README.

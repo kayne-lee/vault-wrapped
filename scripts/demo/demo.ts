@@ -3,13 +3,13 @@
  * stats, full frame, plus an end slide. Driven by scripts/demo/record.mjs.
  */
 import "../preview/shim";
-import type { VaultWrappedSettings } from "../../src/settings";
+import type { YearInNotesSettings } from "../../src/settings";
 import { CARDS } from "../../src/viewer/cards";
 import { renderCardImage } from "../../src/viewer/export";
 import { StoryPlayer } from "../../src/viewer/player";
 import { sampleStats } from "../preview/sample";
 
-const settings: VaultWrappedSettings = { excludedFolders: [], hideTitlesInExports: false, roasts: true, format: "story", ribbonAllYear: false };
+const settings: YearInNotesSettings = { excludedFolders: [], hideTitlesInExports: false, roasts: true, format: "story", ribbonAllYear: false };
 const ctx = { stats: sampleStats("midnight-thinker", 23), settings };
 
 const stage = document.getElementById("stage")!;

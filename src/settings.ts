@@ -1,9 +1,9 @@
 import { App, PluginSettingTab, Setting } from "obsidian";
-import type VaultWrappedPlugin from "./main";
+import type YearInNotesPlugin from "./main";
 
 export type CardFormat = "story" | "feed";
 
-export interface VaultWrappedSettings {
+export interface YearInNotesSettings {
 	/** Folder paths left out of every stat, e.g. "Personal". */
 	excludedFolders: string[];
 	/** Replace note titles with generic labels in exported images. */
@@ -16,7 +16,7 @@ export interface VaultWrappedSettings {
 	ribbonAllYear: boolean;
 }
 
-export const DEFAULT_SETTINGS: VaultWrappedSettings = {
+export const DEFAULT_SETTINGS: YearInNotesSettings = {
 	excludedFolders: [],
 	hideTitlesInExports: true,
 	roasts: true,
@@ -24,8 +24,8 @@ export const DEFAULT_SETTINGS: VaultWrappedSettings = {
 	ribbonAllYear: false,
 };
 
-export class VaultWrappedSettingTab extends PluginSettingTab {
-	constructor(app: App, private plugin: VaultWrappedPlugin) {
+export class YearInNotesSettingTab extends PluginSettingTab {
+	constructor(app: App, private plugin: YearInNotesPlugin) {
 		super(app, plugin);
 	}
 
