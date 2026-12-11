@@ -29,6 +29,7 @@ without restarting Obsidian.
 | `npm run dev:vault` | Watch build into the vault in `VAULT_PATH` |
 | `npm run build` | Type-check and production build |
 | `npm test` | Unit tests (Vitest) |
+| `npm run preview` | Build the card gallery with sample stats; serve the repo (e.g. `python3 -m http.server`) and open `scripts/preview/index.html`. `?archetype=chaos-goblin` switches the personality |
 
 ## License
 
