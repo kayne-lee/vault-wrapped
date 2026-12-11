@@ -69,4 +69,14 @@ if (prod) {
 	process.exit(0);
 } else {
 	await context.watch();
+	// styles.css and manifest.json aren't imported by the code, so esbuild doesn't
+	// watch them: copy them into the vault whenever they change.
+	if (outDir !== ".") {
+		for (const f of ["manifest.json", "styles.css"]) {
+			fs.watchFile(f, { interval: 300 }, () => {
+				fs.copyFileSync(f, path.join(outDir, f));
+				console.log(`[vault-wrapped] copied ${f}`);
+			});
+		}
+	}
 }
