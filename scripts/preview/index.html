@@ -8,11 +8,14 @@
 	body { margin: 0; padding: 24px; background: #0d0b1f; color: #fff; font-family: system-ui, sans-serif; }
 	header { display: flex; gap: 12px; align-items: center; margin-bottom: 20px; }
 	#grid { display: flex; flex-wrap: wrap; gap: 24px; }
-	#grid .vw-stage { height: 560px; cursor: default; }
+	#grid .vw-stage { height: 560px; }
+	#grid.is-story { justify-content: center; }
+	#grid.is-story .vw-stage { height: min(86vh, 900px); }
+	a { color: #ffd23f; }
 </style>
 </head>
 <body>
-	<header><strong>Card preview</strong> <label>Archetype <select id="archetype"></select></label></header>
+	<header><strong>Card preview</strong> <a href="?mode=story">Play story</a> <a href="?mode=gallery">Gallery</a> <label>Archetype <select id="archetype"></select></label></header>
 	<div id="grid"></div>
 	<script src="preview.js"></script>
 </body>
