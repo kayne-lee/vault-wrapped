@@ -33,7 +33,7 @@ export function mountCard(stage: HTMLElement, def: CardDef, ctx: CardCtx): { car
 	const mounted = def.render(body, ctx);
 	Array.from(body.children).forEach((child, n) => {
 		// Floating props and the personality's hidden text run their own animations.
-		if (!(child instanceof HTMLElement) || child.classList.contains("vw-float") || child.classList.contains("vw-after")) return;
+		if (!child.instanceOf(HTMLElement) || child.classList.contains("vw-float") || child.classList.contains("vw-after")) return;
 		child.addClass("vw-in");
 		child.style.setProperty("--d", String(n));
 	});

@@ -1,4 +1,12 @@
 import { App, getAllTags, moment, TFile, type CachedMetadata } from "obsidian";
+
+/** The bit of moment we use, typed here so type checks don't depend on how moment's own types resolve. */
+interface ParsedDate {
+	isValid(): boolean;
+	valueOf(): number;
+	format(format: string): string;
+}
+const parseDate = moment as unknown as (input: string | number, format?: string, strict?: boolean) => ParsedDate;
 import { resolveCreated } from "./dates";
 import { countEmoji, countWords, hasCodeOrMath } from "./text";
 import type { AttachmentRecord, NoteRecord, VaultInput } from "./types";
@@ -33,7 +41,7 @@ function frontmatterCreated(cache: CachedMetadata | null): { raw: string; ms: nu
 	for (const k of CREATED_KEYS) {
 		const v: unknown = fm[k];
 		if (typeof v !== "string" && typeof v !== "number") continue;
-		const m = moment(v);
+		const m = parseDate(v);
 		if (m.isValid() && m.valueOf() <= Date.now()) return { raw: String(v), ms: m.valueOf() };
 	}
 	return null;
@@ -83,7 +91,7 @@ async function readNote(app: App, file: TFile, dailyFormat: string, excluded: st
 	for (const [target, n] of Object.entries(resolved)) {
 		if (target.endsWith(".md") && !isExcluded(target, excluded)) links[target] = n;
 	}
-	const daily = moment(file.basename, dailyFormat, true);
+	const daily = parseDate(file.basename, dailyFormat, true);
 	const t = tasks(cache);
 	const fm = frontmatterCreated(cache);
 	const created = resolveCreated(fm?.raw ?? null, fm?.ms ?? null, file.stat.ctime);
