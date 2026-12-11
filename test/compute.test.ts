@@ -24,6 +24,19 @@ describe("computeStats", () => {
 		expect(stats.peakMonth).toBe(9);
 	});
 
+	it("leaves notes with an unknown time of day out of the hour chart", () => {
+		const notes = [
+			note({ ctime: at(3, 1, 0), timeKnown: false }),
+			note({ ctime: at(3, 2, 0), timeKnown: false }),
+			note({ ctime: at(3, 3, 10) }),
+		];
+		const stats = computeStats({ notes, attachments: [] }, 2026, END_OF_YEAR);
+		expect(stats.peakHour).toBe(10);
+		expect(stats.byHour[0]).toBe(0);
+		expect(stats.byMonth[2]).toBe(3);
+		expect(stats.roast.lateNight).toBe(0);
+	});
+
 	it("finds the longest daily-note streak, including across months", () => {
 		const days = ["2026-01-30", "2026-01-31", "2026-02-01", "2026-02-02", "2026-03-10", "2026-03-11", "2025-12-31"];
 		const stats = computeStats({ notes: days.map((d) => note({ dailyDate: d })), attachments: [] }, 2026, END_OF_YEAR);

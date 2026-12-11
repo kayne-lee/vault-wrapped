@@ -1,4 +1,5 @@
 import { App, getAllTags, moment, TFile, type CachedMetadata } from "obsidian";
+import { resolveCreated } from "./dates";
 import { countEmoji, countWords, hasCodeOrMath } from "./text";
 import type { AttachmentRecord, NoteRecord, VaultInput } from "./types";
 
@@ -25,14 +26,15 @@ function isExcluded(path: string, excluded: string[]): boolean {
 	return excluded.some((f) => path === f || path.startsWith(`${f}/`));
 }
 
-function frontmatterCreated(cache: CachedMetadata | null): number | null {
+/** The raw frontmatter `created` value and its parsed time, if there is a usable one. */
+function frontmatterCreated(cache: CachedMetadata | null): { raw: string; ms: number } | null {
 	const fm = cache?.frontmatter;
 	if (!fm) return null;
 	for (const k of CREATED_KEYS) {
 		const v: unknown = fm[k];
 		if (typeof v !== "string" && typeof v !== "number") continue;
 		const m = moment(v);
-		if (m.isValid() && m.valueOf() <= Date.now()) return m.valueOf();
+		if (m.isValid() && m.valueOf() <= Date.now()) return { raw: String(v), ms: m.valueOf() };
 	}
 	return null;
 }
@@ -83,12 +85,15 @@ async function readNote(app: App, file: TFile, dailyFormat: string, excluded: st
 	}
 	const daily = moment(file.basename, dailyFormat, true);
 	const t = tasks(cache);
+	const fm = frontmatterCreated(cache);
+	const created = resolveCreated(fm?.raw ?? null, fm?.ms ?? null, file.stat.ctime);
 
 	return {
 		path: file.path,
 		basename: file.basename,
 		folder: file.parent?.path === "/" ? "" : (file.parent?.path ?? ""),
-		ctime: frontmatterCreated(cache) ?? file.stat.ctime,
+		ctime: created.ctime,
+		timeKnown: created.timeKnown,
 		mtime: file.stat.mtime,
 		size: file.stat.size,
 		words: countWords(text),

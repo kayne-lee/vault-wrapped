@@ -22,3 +22,20 @@ export function daysElapsed(year: number, now: number): number {
 	const until = Math.min(Math.max(now, start), end);
 	return Math.max(1, Math.round((until - start) / 86_400_000));
 }
+
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Picks a note's creation time from its frontmatter `created` value (already
+ * parsed to ms, or null) and the file's ctime.
+ *
+ * A date-only value ("2026-03-01", typical of templates) sets the day but has
+ * no time of day. If the file was born that same day we borrow its time;
+ * otherwise the time is unknown, and we must not pretend it was midnight.
+ */
+export function resolveCreated(raw: string | null, parsedMs: number | null, fileCtime: number): { ctime: number; timeKnown: boolean } {
+	if (parsedMs === null || raw === null) return { ctime: fileCtime, timeKnown: true };
+	if (!DATE_ONLY.test(raw.trim())) return { ctime: parsedMs, timeKnown: true };
+	if (dayKey(fileCtime) === raw.trim()) return { ctime: fileCtime, timeKnown: true };
+	return { ctime: parsedMs, timeKnown: false };
+}

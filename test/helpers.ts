@@ -10,6 +10,7 @@ export function note(over: Partial<NoteRecord> = {}): NoteRecord {
 		basename: path.replace(/^.*\//, "").replace(/\.md$/, ""),
 		folder: path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "",
 		ctime: new Date(2026, 2, 1, 12).getTime(),
+		timeKnown: true,
 		mtime: new Date(2026, 2, 1, 12).getTime(),
 		size: 100,
 		words: 10,

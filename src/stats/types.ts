@@ -6,6 +6,12 @@ export interface NoteRecord {
 	folder: string;
 	/** Creation time in ms. Frontmatter `created` wins over the file's ctime when present. */
 	ctime: number;
+	/**
+	 * Whether ctime's time of day is real. False when it came from a date-only
+	 * `created: 2026-03-01` that we couldn't pair with a file time; such notes
+	 * count toward days and months but not toward hours.
+	 */
+	timeKnown: boolean;
 	mtime: number;
 	size: number;
 	words: number;

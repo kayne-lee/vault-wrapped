@@ -67,9 +67,11 @@ export function computeStats(input: VaultInput, year: number, now: number = Date
 	const byWeekday = Array<number>(7).fill(0);
 	const byMonth = Array<number>(12).fill(0);
 	const wordsByDay = new Map<string, number>();
+	// Only notes with a real time of day count toward hour-based stats.
+	const timed = born.filter((n) => n.timeKnown);
+	for (const n of timed) byHour[new Date(n.ctime).getHours()]++;
 	for (const n of born) {
 		const d = new Date(n.ctime);
-		byHour[d.getHours()]++;
 		byWeekday[d.getDay()]++;
 		byMonth[d.getMonth()]++;
 		bump(wordsByDay, dayKey(n.ctime), n.words);
@@ -112,7 +114,7 @@ export function computeStats(input: VaultInput, year: number, now: number = Date
 	const shortestNote = withWords.reduce<NoteRecord | null>((a, n) => (!a || n.words < a.words ? n : a), null);
 	const untitled = notes.filter((n) => UNTITLED.test(n.basename)).length;
 	const deadLinks = notes.reduce((s, n) => s + n.unresolvedLinks, 0);
-	const lateNight = born.filter((n) => {
+	const lateNight = timed.filter((n) => {
 		const h = new Date(n.ctime).getHours();
 		return h >= 2 && h < 5;
 	}).length;
@@ -120,10 +122,11 @@ export function computeStats(input: VaultInput, year: number, now: number = Date
 	// Personality
 	const bornN = Math.max(1, born.length);
 	const activeDays = new Set(born.map((n) => dayKey(n.ctime))).size;
-	const lateShare = born.filter((n) => {
-		const h = new Date(n.ctime).getHours();
-		return h >= 22 || h < 5;
-	}).length / bornN;
+	const lateShare =
+		timed.filter((n) => {
+			const h = new Date(n.ctime).getHours();
+			return h >= 22 || h < 5;
+		}).length / Math.max(1, timed.length);
 	const avgLinks = active.length ? active.reduce((s, n) => s + Object.keys(n.links).length, 0) / active.length : 0;
 	const personality = scorePersonality({
 		notesBorn: born.length,
