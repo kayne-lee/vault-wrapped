@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vault Wrapped
+   Year in Notes
    A game-recap look: flat saturated chapter colors, one huge chunky number per
    card, thick ink outlines and hard offset shadows. Sizes use container query
    units so a card looks the same at any size (and when exported later).
@@ -1429,7 +1429,7 @@
 
 /* ---------- Debug modal ---------- */
 
-.vault-wrapped-debug {
+.year-in-notes-debug {
 	max-height: 60vh;
 	overflow: auto;
 	font-size: var(--font-smaller);

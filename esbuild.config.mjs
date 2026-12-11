@@ -22,7 +22,7 @@ function vaultPluginDir() {
 		console.error(`${vault} doesn't look like a vault (no .obsidian folder).`);
 		process.exit(1);
 	}
-	const dir = path.join(vault, ".obsidian", "plugins", "vault-wrapped");
+	const dir = path.join(vault, ".obsidian", "plugins", "year-in-notes");
 	fs.mkdirSync(dir, { recursive: true });
 	// Ask the Hot Reload plugin (if installed) to reload us on change.
 	fs.writeFileSync(path.join(dir, ".hotreload"), "");
@@ -48,7 +48,7 @@ const copyAssets = {
 		build.onEnd(() => {
 			if (outDir === ".") return;
 			for (const f of ["manifest.json", "styles.css"]) copyIfPresent(f);
-			console.log(`[vault-wrapped] built into ${outDir}`);
+			console.log(`[year-in-notes] built into ${outDir}`);
 		});
 	},
 };
@@ -84,7 +84,7 @@ if (prod) {
 	if (outDir !== ".") {
 		for (const f of ["manifest.json", "styles.css"]) {
 			fs.watchFile(f, { interval: 300 }, () => {
-				if (copyIfPresent(f)) console.log(`[vault-wrapped] copied ${f}`);
+				if (copyIfPresent(f)) console.log(`[year-in-notes] copied ${f}`);
 			});
 		}
 	}

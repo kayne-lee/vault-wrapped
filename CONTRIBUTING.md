@@ -8,10 +8,10 @@ echo 'VAULT_PATH=~/path/to/a/vault' > .env
 npm run dev:vault
 ```
 
-This builds into `<vault>/.obsidian/plugins/vault-wrapped/` and rebuilds on
+This builds into `<vault>/.obsidian/plugins/year-in-notes/` and rebuilds on
 every change, including `styles.css`. Enable the plugin in Obsidian; install
 [Hot Reload](https://github.com/pjeby/hot-reload) to skip toggling it after each
-rebuild. Run **Vault Wrapped: Show raw stats (debug)** to see the numbers
+rebuild. Run **Year in Notes: Show raw stats (debug)** to see the numbers
 behind the cards.
 
 ## Commands
@@ -23,7 +23,7 @@ behind the cards.
 | `npm run build` | Type-check and production build |
 | `npm test` | Unit tests (Vitest) |
 | `npm run preview` | Build the card preview with sample stats. Serve the repo (e.g. `python3 -m http.server`) and open `scripts/preview/index.html`. `?mode=gallery` shows every card, `?archetype=chaos-goblin` and `?hour=0` change the sample data, and **Export this card** uses the same renderer as **Save image** |
-| `npm run demo` | Record `marketing/vault-wrapped-demo.mp4` and the README images using your installed Google Chrome |
+| `npm run demo` | Record `marketing/year-in-notes-demo.mp4` and the README images using your installed Google Chrome |
 
 ## How it's put together
 

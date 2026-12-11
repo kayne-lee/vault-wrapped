@@ -1,5 +1,5 @@
 import { Modal, Notice, setIcon } from "obsidian";
-import type VaultWrappedPlugin from "../main";
+import type YearInNotesPlugin from "../main";
 import { copyCard, exportCtx, saveCard, saveImage } from "../share";
 import type { VaultStats } from "../stats/types";
 import type { CardCtx } from "./cards";
@@ -8,14 +8,14 @@ import { copyImage, renderCardImage } from "./export";
 import { mountCard, StoryPlayer } from "./player";
 
 /** Full-screen, story-style viewer: one card at a time, tap or arrow keys to move. */
-export class WrappedModal extends Modal {
+export class RecapModal extends Modal {
 	private stage!: HTMLElement;
 	private player: StoryPlayer | null = null;
 	private ctx: CardCtx | null = null;
 	private shareBtn: HTMLButtonElement | null = null;
 	private busy = false;
 
-	constructor(private plugin: VaultWrappedPlugin, private year: number) {
+	constructor(private plugin: YearInNotesPlugin, private year: number) {
 		super(plugin.app);
 	}
 
@@ -30,7 +30,7 @@ export class WrappedModal extends Modal {
 		try {
 			stats = await this.plugin.stats.get(this.year, (done, total) => this.setLoading(done, total));
 		} catch (e) {
-			console.error("[vault-wrapped]", e);
+			console.error("[year-in-notes]", e);
 			this.stage.empty();
 			this.stage.createDiv({ cls: "vw-card vw-error", text: "Couldn't read your vault. Check the developer console for details, then try again." });
 			return;
@@ -97,7 +97,7 @@ export class WrappedModal extends Modal {
 		const { ctx, player } = this.ready();
 		const def = player.currentCard;
 		const blob = await renderCardImage(def, exportCtx(ctx, this.plugin.settings.hideTitlesInExports), this.plugin.settings.format);
-		const path = await saveImage(this.app, ctx.stats.year, "Vault Wrapped summary.png", blob);
+		const path = await saveImage(this.app, ctx.stats.year, "Year in Notes summary.png", blob);
 		let copied = true;
 		try {
 			await copyImage(blob);
@@ -109,7 +109,7 @@ export class WrappedModal extends Modal {
 	}
 
 	private ready() {
-		if (!this.ctx || !this.player) throw new Error("Your Wrapped is still loading");
+		if (!this.ctx || !this.player) throw new Error("Your cards are still loading");
 		return { ctx: this.ctx, player: this.player };
 	}
 
@@ -120,7 +120,7 @@ export class WrappedModal extends Modal {
 		try {
 			await fn();
 		} catch (e) {
-			console.error("[vault-wrapped]", e);
+			console.error("[year-in-notes]", e);
 			new Notice(e instanceof Error ? e.message : "Something went wrong while making the image");
 		} finally {
 			this.busy = false;

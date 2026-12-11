@@ -37,7 +37,7 @@ export function mountCard(stage: HTMLElement, def: CardDef, ctx: CardCtx): { car
 		child.addClass("vw-in");
 		child.style.setProperty("--d", String(n));
 	});
-	card.createDiv({ cls: "vw-footer", text: "Vault Wrapped for Obsidian" });
+	card.createDiv({ cls: "vw-footer", text: "Year in Notes for Obsidian" });
 	return { card, mounted };
 }
 

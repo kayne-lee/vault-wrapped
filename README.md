@@ -1,4 +1,4 @@
-# Vault Wrapped
+# Year in Notes
 
 Your year in Obsidian, as cards you'll want to post: words written, your
 longest streak, your writing hour, your #1 note, a few gentle roasts, and your
@@ -11,38 +11,38 @@ note personality.
   <img src="docs/images/card-summary.png" width="200" alt="My 2026 in notes summary collage" />
 </p>
 
-**Everything runs on your machine.** Vault Wrapped reads what Obsidian already
+**Everything runs on your machine.** Year in Notes reads what Obsidian already
 knows about your vault. It makes no network requests, has no analytics, and
 never shows the contents of your notes.
 
 ## Install
 
 **From Obsidian** (once it's listed in the community directory): Settings →
-Community plugins → Browse → search for "Vault Wrapped" → Install → Enable.
+Community plugins → Browse → search for "Year in Notes" → Install → Enable.
 
 **Before that, with BRAT:**
 1. Install and enable the [BRAT](https://github.com/TfTHacker/obsidian42-brat) plugin.
-2. Run **BRAT: Add a beta plugin for testing** and paste `kayne-lee/vault-wrapped`.
-3. Enable **Vault Wrapped** under Settings → Community plugins.
+2. Run **BRAT: Add a beta plugin for testing** and paste `kayne-lee/year-in-notes`.
+3. Enable **Year in Notes** under Settings → Community plugins.
 
 **By hand:** download `main.js`, `manifest.json` and `styles.css` from the
-[latest release](https://github.com/kayne-lee/vault-wrapped/releases/latest)
-into `<your vault>/.obsidian/plugins/vault-wrapped/`, then enable the plugin.
+[latest release](https://github.com/kayne-lee/year-in-notes/releases/latest)
+into `<your vault>/.obsidian/plugins/year-in-notes/`, then enable the plugin.
 
 ## Use it
 
-Run **Vault Wrapped: Open my 2026 Wrapped** from the command palette, or click
+Run **Year in Notes: Open my 2026 recap** from the command palette, or click
 the gift icon in the ribbon (it shows in December and January).
 
 - Tap the right side of a card, or press → / Space, to go forward. Tap the left side, or press ←, to go back.
-- **Save image** saves the current card as a PNG in `Wrapped 2026/` in your vault. **Copy image** puts it on your clipboard.
-- On the yellow summary card, **Share on X** copies the collage and opens a post draft with your headline numbers and `#VaultWrapped`.
-- **Save my 2026 Wrapped as images** (command palette) saves every card at once, numbered, ready for a thread.
+- **Save image** saves the current card as a PNG in `Year in Notes 2026/` in your vault. **Copy image** puts it on your clipboard.
+- On the yellow summary card, **Share on X** copies the collage and opens a post draft with your headline numbers and `#YearInNotes`.
+- **Save my 2026 recap as images** (command palette) saves every card at once, numbered, ready for a thread.
 
 ## Privacy
 
 - **Hide note titles in images** is on by default. Exported images say "A note in work/" in place of your note's title. You'll still see real titles in the viewer.
-- Exclude folders such as `Personal/` or `Journal/` from every stat in Settings → Vault Wrapped.
+- Exclude folders such as `Personal/` or `Journal/` from every stat in Settings → Year in Notes.
 - The roast cards can be turned off in settings.
 - **Share on X** only opens a post draft in your browser when you click it; the plugin never posts anything itself.
 
@@ -56,7 +56,7 @@ the gift icon in the ribbon (it shows in December and January).
 | Top notes, tags, links, tasks | Obsidian's own index of your vault |
 
 Sync tools sometimes reset file dates. If a number looks wrong, please
-[open an issue](https://github.com/kayne-lee/vault-wrapped/issues/new/choose).
+[open an issue](https://github.com/kayne-lee/year-in-notes/issues/new/choose).
 
 ## Settings
 

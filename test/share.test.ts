@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import type { VaultWrappedSettings } from "../src/settings";
+import type { YearInNotesSettings } from "../src/settings";
 import { computeStats } from "../src/stats/compute";
 import { sharePost } from "../src/viewer/copy";
 import { genericNoteLabel, withHiddenTitles } from "../src/viewer/privacy";
 import { at, note } from "./helpers";
 
-const settings: VaultWrappedSettings = { excludedFolders: [], hideTitlesInExports: true, roasts: true, format: "story", ribbonAllYear: false };
+const settings: YearInNotesSettings = { excludedFolders: [], hideTitlesInExports: true, roasts: true, format: "story", ribbonAllYear: false };
 
 describe("genericNoteLabel", () => {
 	it("names the folder, never the note", () => {
@@ -39,7 +39,7 @@ describe("sharePost", () => {
 		expect(post).toContain("My 2026 in Obsidian");
 		expect(post).toContain("1,234 words");
 		expect(post).toContain("2-day streak");
-		expect(post).toContain("#VaultWrapped");
+		expect(post).toContain("#YearInNotes");
 		expect(post).not.toContain("Private diary");
 	});
 });

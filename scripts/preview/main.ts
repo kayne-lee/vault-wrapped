@@ -5,7 +5,7 @@
  * ?hour=0 sets the peak writing hour.
  */
 import "./shim";
-import type { VaultWrappedSettings } from "../../src/settings";
+import type { YearInNotesSettings } from "../../src/settings";
 import type { ArchetypeId } from "../../src/stats/types";
 import { sampleStats } from "./sample";
 import { CARDS } from "../../src/viewer/cards";
@@ -19,7 +19,7 @@ const peakHour = Number(params.get("hour") ?? 23);
 
 const stats = sampleStats(archetype, peakHour);
 
-const settings: VaultWrappedSettings = { excludedFolders: [], hideTitlesInExports: true, roasts: true, format: "story", ribbonAllYear: false };
+const settings: YearInNotesSettings = { excludedFolders: [], hideTitlesInExports: true, roasts: true, format: "story", ribbonAllYear: false };
 const ctx = { stats, settings };
 const mode = params.get("mode") ?? "story";
 const grid = document.getElementById("grid")!;

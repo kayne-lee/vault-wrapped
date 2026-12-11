@@ -10,9 +10,9 @@ export function exportCtx(ctx: CardCtx, hideTitles: boolean): CardCtx {
 
 const fileName = (index: number, def: CardDef) => `${String(index + 1).padStart(2, "0")} ${def.id}.png`;
 
-/** Writes a PNG into "Wrapped <year>/" in the vault, replacing an older copy. Returns its path. */
+/** Writes a PNG into "Year in Notes <year>/" in the vault, replacing an older copy. Returns its path. */
 export async function saveImage(app: App, year: number, name: string, blob: Blob): Promise<string> {
-	const folder = normalizePath(`Wrapped ${year}`);
+	const folder = normalizePath(`Year in Notes ${year}`);
 	if (!app.vault.getFolderByPath(folder)) await app.vault.createFolder(folder);
 	const path = normalizePath(`${folder}/${name}`);
 	const data = await blob.arrayBuffer();
@@ -33,11 +33,11 @@ export async function copyCard(ctx: CardCtx, def: CardDef, format: CardFormat, h
 
 /** Saves every card in the story as numbered PNGs, e.g. for a thread. */
 export async function saveAll(app: App, ctx: CardCtx, cards: CardDef[], format: CardFormat, hideTitles: boolean): Promise<number> {
-	const notice = new Notice("Saving your Wrapped…", 0);
+	const notice = new Notice("Saving your cards…", 0);
 	try {
 		let n = 0;
 		for (const [i, def] of cards.entries()) {
-			notice.setMessage(`Saving your Wrapped… ${i + 1} of ${cards.length}`);
+			notice.setMessage(`Saving your cards… ${i + 1} of ${cards.length}`);
 			await saveCard(app, ctx, def, i, format, hideTitles);
 			n++;
 		}

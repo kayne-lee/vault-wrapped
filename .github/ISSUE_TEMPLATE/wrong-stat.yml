@@ -1,5 +1,5 @@
 name: A stat looks wrong
-description: A number or card in your Wrapped doesn't match your vault
+description: A number or card doesn't match your vault
 labels: ["stats"]
 body:
   - type: input
@@ -25,6 +25,6 @@ body:
     attributes:
       label: Raw stats (optional)
       description: |
-        Run "Vault Wrapped: Show raw stats (debug)" and paste the relevant part.
+        Run "Year in Notes: Show raw stats (debug)" and paste the relevant part.
         Heads up: it includes the titles of your top notes, so trim anything you'd rather not share.
       render: json
