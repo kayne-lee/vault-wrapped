@@ -8,6 +8,9 @@ on:
 
 permissions:
   contents: write
+  # Signed build provenance for the release files (artifact attestations).
+  id-token: write
+  attestations: write
 
 jobs:
   release:
@@ -28,6 +31,13 @@ jobs:
             echo "Tag ${GITHUB_REF_NAME} doesn't match manifest.json version $version" >&2
             exit 1
           fi
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}

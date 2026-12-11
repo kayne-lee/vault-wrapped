@@ -5,9 +5,9 @@
    units so a card looks the same at any size (and when exported later).
    ========================================================================== */
 
-.vw-container .modal-bg {
-	background: #0d0b1f;
-	opacity: 0.92 !important;
+/* Obsidian sets the backdrop's opacity; we only change its color. */
+.vw-container {
+	--background-modifier-cover: #0d0b1f;
 }
 
 .vw-modal.modal {
@@ -1389,11 +1389,13 @@
 	cursor: default;
 }
 
-.vw-export *,
-.vw-export *::before,
-.vw-export *::after {
-	animation: none !important;
-	transition: none !important;
+/* `:not(#vw-none)` adds ID-level specificity, so this beats every class-based
+   animation rule with no priority flags. */
+.vw-export:not(#vw-none) *,
+.vw-export:not(#vw-none) *::before,
+.vw-export:not(#vw-none) *::after {
+	animation: none;
+	transition: none;
 }
 
 .vw-export .vw-card {
@@ -1439,13 +1441,14 @@
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-	.vw-stage *,
-	.vw-stage *::before,
-	.vw-stage *::after {
-		animation-duration: 1ms !important;
-		animation-iteration-count: 1 !important;
-		transition-duration: 1ms !important;
-		animation-delay: 0ms !important;
-		transition-delay: 0ms !important;
+	/* ID-level specificity (see the export rule). */
+	.vw-stage:not(#vw-none) *,
+	.vw-stage:not(#vw-none) *::before,
+	.vw-stage:not(#vw-none) *::after {
+		animation-duration: 1ms;
+		animation-iteration-count: 1;
+		transition-duration: 1ms;
+		animation-delay: 0ms;
+		transition-delay: 0ms;
 	}
 }
