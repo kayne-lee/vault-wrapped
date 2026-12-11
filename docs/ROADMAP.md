@@ -10,8 +10,8 @@ Target dates follow the [PRD](PRD.md) §10 launch plan. ✅ = merged, 🚧 = PR 
 
 | # | PR | What you can try after it lands |
 |---|---|---|
-| 1 | **Plugin scaffold** — manifest, esbuild, TypeScript, lint, MIT license, settings tab, dev script that installs into a vault | Plugin shows in Settings → Community plugins; command "Open my 2026 Wrapped" opens a placeholder |
-| 2 | **Stats engine** — collect notes from the vault + metadata cache in batches, compute stats as pure functions, unit tests, folder exclusions, per-vault cache | Command "Print my stats (debug)" dumps the computed stats to a note so you can sanity-check the numbers |
+| 1 🚧 | **Plugin scaffold** — manifest, esbuild, TypeScript, lint, MIT license, settings tab, dev script that installs into a vault | Plugin shows in Settings → Community plugins; command "Open my 2026 Wrapped" opens a placeholder |
+| 2 🚧 | **Stats engine** — collect notes from the vault + metadata cache in batches, compute stats as pure functions, unit tests, folder exclusions, per-vault cache | Command "Show raw stats (debug)" shows the computed stats as JSON so you can sanity-check the numbers |
 | 3 | **Story viewer + first 8 cards** — full-screen viewer, progress bars, tap/arrow navigation, count-up and reveal animations, chapter gradients. Cards: Big Number, Notes Born, Streak, Writing Hour, Top Note, Top Genres, Untitled Club, Personality | The actual Wrapped experience, end to end |
 
 ## Milestone 2: Shareable (Dec 14–16)
