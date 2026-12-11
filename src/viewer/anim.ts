@@ -1,4 +1,21 @@
-export const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+let staticMode = false;
+
+/**
+ * While rendering a card for export everything is drawn in its final state:
+ * numbers at their end value, reveals revealed, no confetti.
+ */
+export function withStatic<T>(fn: () => T): T {
+	staticMode = true;
+	try {
+		return fn();
+	} finally {
+		staticMode = false;
+	}
+}
+
+export const isStatic = () => staticMode;
+
+export const reducedMotion = () => staticMode || (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
 
 /** Counts an element's text up to `to`, easing out, then calls `onDone`. Returns a cancel function. */
 export function countUp(

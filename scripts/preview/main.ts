@@ -8,6 +8,7 @@ import "./shim";
 import type { VaultWrappedSettings } from "../../src/settings";
 import type { ArchetypeId, VaultStats } from "../../src/stats/types";
 import { CARDS } from "../../src/viewer/cards";
+import { renderCardImage, withHiddenTitles } from "../../src/viewer/export";
 import { mountCard, StoryPlayer } from "../../src/viewer/player";
 import { ARCHETYPES } from "../../src/viewer/copy";
 
@@ -68,6 +69,25 @@ if (mode === "story") {
 		player = new StoryPlayer(stage, ctx, start);
 	};
 	start();
+
+	// Export the current card the same way the plugin does, and show the PNG.
+	const tools = document.createElement("div");
+	tools.className = "tools";
+	grid.appendChild(tools);
+	const fmt = (params.get("format") ?? "story") as "story" | "feed";
+	const btn = document.createElement("button");
+	btn.textContent = "Export this card";
+	const img = document.createElement("img");
+	img.className = "export-out";
+	btn.onclick = async () => {
+		const exportCtx = params.has("titles") ? ctx : withHiddenTitles(ctx);
+		const blob = await renderCardImage(player.currentCard, exportCtx, fmt);
+		img.src = URL.createObjectURL(blob);
+		img.dataset.size = `${blob.size}`;
+	};
+	tools.append(btn, img);
+	(window as unknown as { player: () => StoryPlayer }).player = () => player;
+
 	window.addEventListener("keydown", (e) => {
 		if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") player.next();
 		else if (e.key === "ArrowLeft") player.prev();

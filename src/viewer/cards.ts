@@ -1,9 +1,9 @@
 import type { VaultWrappedSettings } from "../settings";
 import type { VaultStats } from "../stats/types";
-import { burstFrom, confetti, countUp } from "./anim";
+import { burstFrom, confetti, countUp, isStatic } from "./anim";
 import { ARCHETYPES, bookComparison, fmt, hourLabel, hourQuip, shortDate, streakQuip } from "./copy";
 
-export type ChapterId = "intro" | "big" | "habits" | "hits" | "roast" | "personality" | "outro";
+export type ChapterId = "intro" | "big" | "habits" | "hits" | "roast" | "personality" | "finale" | "outro";
 
 export interface Chapter {
 	label: string;
@@ -21,6 +21,7 @@ export const CHAPTERS: Record<Exclude<ChapterId, "personality">, Chapter> = {
 	habits: { label: "Your habits", bg: "#FF8A2A", bg2: "#F2541B", ink: "#231433", accent: "#FFF3C4", doodles: ["●", "◆", "●"] },
 	hits: { label: "Your top hits", bg: "#2BD1BE", bg2: "#0E9C9A", ink: "#062A2C", accent: "#FFD23F", doodles: ["♪", "★", "♫"] },
 	roast: { label: "The roast", bg: "#FF5C96", bg2: "#E0307A", ink: "#2A0A1A", accent: "#FFF3C4", doodles: ["?", "!", "✕"] },
+	finale: { label: "Vault Wrapped", bg: "#FFD23F", bg2: "#FFAE1A", ink: "#1A1433", accent: "#FFFFFF", doodles: ["✦", "★", "✶"] },
 	outro: { label: "Vault Wrapped", bg: "#241F4D", bg2: "#14112E", ink: "#F3F0FF", accent: "#FFD23F", doodles: ["✦", "●", "✶"] },
 };
 
@@ -265,6 +266,10 @@ export const CARDS: CardDef[] = [
 			line(after, `With a hint of ${b.name} ${b.glyph}`, "vw-line vw-hint-of");
 			line(after, `Picked ${primary.reason}.`, "vw-why");
 
+			if (isStatic()) {
+				el.closest(".vw-card")?.addClass("is-revealed");
+				return;
+			}
 			let state: "hidden" | "revealing" | "revealed" = "hidden";
 			const timers: number[] = [];
 			const reveal = () => {
@@ -286,6 +291,37 @@ export const CARDS: CardDef[] = [
 				return true;
 			};
 			return { onTap: reveal, destroy: () => timers.forEach((t) => window.clearTimeout(t)) };
+		},
+	},
+	{
+		id: "summary",
+		chapter: "finale",
+		skip: ({ stats }) => stats.totals.notesBorn === 0,
+		render(el, { stats }) {
+			const a = ARCHETYPES[stats.personality.primary.id];
+			el.addClass("vw-card-summary");
+			el.createDiv({ cls: "vw-summary-title", text: `My ${stats.year} in notes` });
+			const grid = el.createDiv({ cls: "vw-summary-grid" });
+			const tile = (label: string, value: string, cls = "") => {
+				const t = grid.createDiv({ cls: `vw-tile-card ${cls}` });
+				t.createDiv({ cls: "vw-tile-label", text: label });
+				t.createDiv({ cls: "vw-tile-value", text: value });
+				return t;
+			};
+			tile("Words written", fmt(stats.totals.wordsThisYear), "is-grape");
+			if (stats.streak.longest >= 2) tile("Longest streak 🔥", `${stats.streak.longest} days`, "is-tangerine");
+			else tile("New notes", fmt(stats.totals.notesBorn), "is-tangerine");
+			tile("Peak hour", stats.peakHour === null ? "?" : hourLabel(stats.peakHour), "is-lagoon");
+			tile("Top tag", stats.topTags[0] ? `#${stats.topTags[0].name}` : "None yet", "is-bubblegum");
+			tile("Top note", stats.topNotes[0]?.name ?? "None yet", "is-paper is-wide");
+			const p = tile("Note personality", `${a.glyph} ${a.name}`, "is-archetype is-wide");
+			p.style.setProperty("--vw-arch", a.color);
+			p.style.setProperty("--vw-arch-ink", a.ink);
+			Array.from(grid.children).forEach((t, i) => {
+				const el = t as HTMLElement;
+				el.style.setProperty("--i", String(i));
+				el.style.setProperty("--tilt", `${(((i * 3) % 5) - 2) * 0.8}deg`);
+			});
 		},
 	},
 	{
