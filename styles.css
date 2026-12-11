@@ -1,8 +1,547 @@
-/* Vault Wrapped styles. The story viewer styles land with roadmap PR 3. */
+/* ==========================================================================
+   Vault Wrapped
+   A game-recap look: flat saturated chapter colors, one huge chunky number per
+   card, thick ink outlines and hard offset shadows. Sizes use container query
+   units so a card looks the same at any size (and when exported later).
+   ========================================================================== */
+
+.vw-container .modal-bg {
+	background: #0d0b1f;
+	opacity: 0.92 !important;
+}
+
+.vw-modal.modal {
+	width: 100vw;
+	height: 100vh;
+	max-width: none;
+	max-height: none;
+	padding: 0;
+	border: none;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.vw-modal .modal-close-button {
+	color: #fff;
+	z-index: 3;
+}
+
+.vw-content.modal-content {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+}
+
+/* ---------- Stage: the phone-shaped frame ---------- */
+
+.vw-stage {
+	--vw-font: "Avenir Next", "Segoe UI Variable Display", "Segoe UI", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+	--vw-outline: max(2px, 0.45cqh);
+	position: relative;
+	height: min(92vh, calc(92vw * 16 / 9));
+	aspect-ratio: 9 / 16;
+	container-type: size;
+	font-family: var(--vw-font);
+	user-select: none;
+	cursor: pointer;
+}
+
+.vw-stage.vw-format-feed {
+	height: min(88vh, calc(92vw * 5 / 4));
+	aspect-ratio: 4 / 5;
+}
+
+.vw-card {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	padding: 9cqh 7cqw 6cqh;
+	border-radius: 3.2cqh;
+	overflow: hidden;
+	color: var(--vw-ink);
+	background:
+		radial-gradient(circle at 110% -10%, color-mix(in srgb, var(--vw-accent) 35%, transparent) 0 22%, transparent 22.2%),
+		radial-gradient(circle at -20% 115%, color-mix(in srgb, var(--vw-bg2) 100%, #000 12%) 0 38%, transparent 38.2%),
+		linear-gradient(160deg, var(--vw-bg) 0%, var(--vw-bg2) 100%);
+	animation: vw-card-in 380ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes vw-card-in {
+	from {
+		transform: scale(0.94) rotate(-1deg);
+		opacity: 0;
+	}
+}
+
+.vw-body {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 2.2cqh;
+}
+
+/* ---------- Progress bars ---------- */
+
+.vw-bars {
+	position: absolute;
+	z-index: 2;
+	top: 2.6cqh;
+	left: 5cqw;
+	right: 5cqw;
+	display: flex;
+	gap: 1cqw;
+	cursor: default;
+}
+
+.vw-bar {
+	flex: 1;
+	height: 0.55cqh;
+	border-radius: 1cqh;
+	background: color-mix(in srgb, var(--vw-ink, #fff) 28%, transparent);
+	overflow: hidden;
+}
+
+.vw-bar-fill {
+	height: 100%;
+	width: 0;
+	background: var(--vw-ink, #fff);
+}
+
+.vw-bar.is-done .vw-bar-fill {
+	width: 100%;
+}
+
+.vw-bar.is-current .vw-bar-fill {
+	animation: vw-fill 700ms ease-out forwards;
+}
+
+@keyframes vw-fill {
+	to {
+		width: 100%;
+	}
+}
+
+/* ---------- Type ---------- */
+
+.vw-chapter {
+	font-size: 2.1cqh;
+	font-weight: 700;
+	opacity: 0.85;
+}
+
+.vw-kicker {
+	font-size: 3.1cqh;
+	font-weight: 700;
+	line-height: 1.15;
+	max-width: 22ch;
+}
+
+.vw-big {
+	display: flex;
+	align-items: flex-start;
+	gap: 1cqw;
+	line-height: 0.86;
+}
+
+.vw-big-num {
+	font-size: 15cqh;
+	font-weight: 900;
+	letter-spacing: -0.045em;
+	font-variant-numeric: tabular-nums;
+	color: var(--vw-accent);
+	/* The one loud thing: a chunky sticker number with an ink outline and hard shadow. */
+	-webkit-text-stroke: var(--vw-outline) #1a1433;
+	paint-order: stroke fill;
+	text-shadow: 0.9cqh 0.9cqh 0 #1a1433;
+}
+
+/* Long numbers shrink with their length so they never wrap. */
+.vw-big-num {
+	font-size: min(15cqh, calc(125cqw / var(--len, 3)));
+	white-space: nowrap;
+}
+
+.vw-estimate {
+	font-size: 5cqh;
+	font-weight: 800;
+	cursor: help;
+	opacity: 0.8;
+}
+
+.vw-big-unit {
+	font-size: 4.6cqh;
+	font-weight: 900;
+	letter-spacing: -0.02em;
+	margin-top: -0.6cqh;
+}
+
+.vw-title {
+	font-size: 7.2cqh;
+	font-weight: 900;
+	letter-spacing: -0.035em;
+	line-height: 0.98;
+	overflow-wrap: anywhere;
+}
+
+.vw-line {
+	font-size: 2.9cqh;
+	font-weight: 600;
+	line-height: 1.3;
+	max-width: 26ch;
+}
+
+.vw-line-lead {
+	font-size: 3.4cqh;
+}
+
+.vw-hint {
+	font-size: 2.1cqh;
+	font-weight: 600;
+	opacity: 0.7;
+}
+
+.vw-footer {
+	font-size: 1.7cqh;
+	font-weight: 700;
+	opacity: 0.6;
+}
+
+/* ---------- Motion: stamp-in for words that aren't counted up ---------- */
+
+.vw-stamp {
+	animation: vw-stamp 520ms 120ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+	transform-origin: 20% 60%;
+}
+
+@keyframes vw-stamp {
+	from {
+		transform: scale(1.6) rotate(-6deg);
+		opacity: 0;
+	}
+}
+
+/* ---------- Intro / outro ---------- */
+
+.vw-card-intro .vw-body {
+	justify-content: flex-end;
+}
+
+.vw-intro-year {
+	font-size: 17cqh;
+	font-weight: 900;
+	letter-spacing: -0.06em;
+	line-height: 0.8;
+	color: var(--vw-accent);
+	-webkit-text-stroke: var(--vw-outline) #000;
+	paint-order: stroke fill;
+	text-shadow: 1.2cqh 1.2cqh 0 #6c3cf0;
+	animation: vw-stamp 700ms 100ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+/* ---------- Streak ---------- */
+
+.vw-flame {
+	position: absolute;
+	right: 6cqw;
+	top: 14cqh;
+	font-size: 14cqh;
+	transform: rotate(12deg);
+	animation: vw-wobble 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes vw-wobble {
+	to {
+		transform: rotate(-6deg) scale(1.08);
+	}
+}
+
+/* ---------- Writing hour histogram ---------- */
+
+.vw-hours {
+	display: flex;
+	align-items: flex-end;
+	gap: 0.5cqw;
+	height: 16cqh;
+	margin-top: 1cqh;
+}
+
+.vw-hour {
+	flex: 1;
+	height: calc(var(--h) * 100%);
+	border-radius: 0.6cqh 0.6cqh 0 0;
+	background: color-mix(in srgb, var(--vw-ink) 35%, transparent);
+	transform-origin: bottom;
+	animation: vw-grow 600ms calc(var(--i) * 22ms) cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+.vw-hour.is-peak {
+	background: var(--vw-accent);
+	outline: var(--vw-outline) solid #1a1433;
+}
+
+@keyframes vw-grow {
+	from {
+		transform: scaleY(0);
+	}
+}
+
+.vw-hours-axis {
+	display: flex;
+	justify-content: space-between;
+	font-size: 1.6cqh;
+	font-weight: 700;
+	opacity: 0.7;
+	margin-top: -1.2cqh;
+}
+
+/* ---------- Top notes ---------- */
+
+.vw-rank {
+	margin: 1cqh 0 0;
+	padding-left: 5cqw;
+	font-size: 2.5cqh;
+	font-weight: 700;
+	display: flex;
+	flex-direction: column;
+	gap: 0.8cqh;
+}
+
+.vw-rank li {
+	padding-left: 1cqw;
+}
+
+.vw-rank li > span {
+	display: inline;
+}
+
+.vw-rank-name {
+	overflow-wrap: anywhere;
+}
+
+.vw-rank-count {
+	opacity: 0.65;
+	margin-left: 1.5cqw;
+	font-size: 0.85em;
+}
+
+/* ---------- Top tags: stacked stickers ---------- */
+
+.vw-chips {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 1.6cqh;
+}
+
+.vw-chip {
+	font-size: 6cqh;
+	font-weight: 900;
+	letter-spacing: -0.03em;
+	padding: 0.6cqh 3.2cqw 1cqh;
+	border-radius: 1.6cqh;
+	color: #1a1433;
+	background: var(--vw-accent);
+	border: var(--vw-outline) solid #1a1433;
+	box-shadow: 0.8cqh 0.8cqh 0 #1a1433;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+	transform: rotate(calc((var(--i) - 1) * 2.5deg));
+	animation: vw-stamp 480ms calc(120ms + var(--i) * 140ms) cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+.vw-chip:nth-child(2) {
+	background: #fff;
+}
+
+.vw-chip:nth-child(3) {
+	background: color-mix(in srgb, var(--vw-bg) 40%, #fff);
+}
+
+/* ---------- Personality: flip-to-reveal sticker ---------- */
+
+.vw-flip {
+	align-self: center;
+	width: 70cqw;
+	aspect-ratio: 1;
+	perspective: 120cqh;
+	margin: 2cqh 0;
+}
+
+.vw-flip-inner {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	transform-style: preserve-3d;
+	transition: transform 700ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.vw-card.is-revealed .vw-flip-inner {
+	transform: rotateY(180deg);
+}
+
+.vw-flip-face {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1.5cqh;
+	border-radius: 4cqh;
+	border: calc(var(--vw-outline) * 1.4) solid #1a1433;
+	box-shadow: 1.4cqh 1.4cqh 0 #1a1433;
+	backface-visibility: hidden;
+	text-align: center;
+	padding: 3cqh;
+}
+
+.vw-flip-back {
+	background: repeating-linear-gradient(45deg, #1a1433 0 2cqh, #2b2257 2cqh 4cqh);
+	color: #ffd23f;
+	animation: vw-wobble-card 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes vw-wobble-card {
+	from {
+		transform: rotate(-2deg);
+	}
+	to {
+		transform: rotate(2deg);
+	}
+}
+
+.vw-flip-q {
+	font-size: 20cqh;
+	font-weight: 900;
+	line-height: 1;
+}
+
+.vw-flip-hint {
+	font-size: 2.4cqh;
+	font-weight: 800;
+	color: #fff;
+}
+
+.vw-flip-front {
+	transform: rotateY(180deg);
+	background: #fff;
+	color: #1a1433;
+}
+
+.vw-glyph {
+	font-size: 12cqh;
+	line-height: 1;
+}
+
+.vw-archetype {
+	font-size: 4.6cqh;
+	font-weight: 900;
+	letter-spacing: -0.03em;
+	line-height: 1;
+}
+
+.vw-after {
+	display: flex;
+	flex-direction: column;
+	gap: 1.4cqh;
+	opacity: 0;
+	transform: translateY(2cqh);
+	transition: opacity 400ms 500ms, transform 400ms 500ms;
+}
+
+.vw-card.is-revealed .vw-after {
+	opacity: 1;
+	transform: none;
+}
+
+.vw-tagline {
+	font-size: 3.4cqh;
+	font-weight: 800;
+	line-height: 1.15;
+}
+
+.vw-hint-of {
+	font-weight: 800;
+}
+
+.vw-why {
+	font-size: 2.1cqh;
+	font-weight: 600;
+	opacity: 0.8;
+}
+
+/* ---------- Loading ---------- */
+
+.vw-loading {
+	align-items: flex-start;
+	justify-content: center;
+	gap: 2cqh;
+}
+
+.vw-loading-dots {
+	display: flex;
+	gap: 2cqw;
+}
+
+.vw-loading-dots span {
+	width: 4cqh;
+	height: 4cqh;
+	border-radius: 50%;
+	background: var(--vw-accent);
+	border: var(--vw-outline) solid #000;
+	animation: vw-bounce 700ms ease-in-out infinite alternate;
+}
+
+.vw-loading-dots span:nth-child(2) {
+	animation-delay: 120ms;
+	background: #ff5c96;
+}
+
+.vw-loading-dots span:nth-child(3) {
+	animation-delay: 240ms;
+	background: #2bd1be;
+}
+
+@keyframes vw-bounce {
+	to {
+		transform: translateY(-3cqh);
+	}
+}
+
+.vw-error {
+	background: #241f4d;
+	color: #fff;
+	justify-content: center;
+	font-size: 2.8cqh;
+}
+
+/* ---------- Debug modal ---------- */
 
 .vault-wrapped-debug {
 	max-height: 60vh;
 	overflow: auto;
 	font-size: var(--font-smaller);
 	user-select: text;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+	.vw-stage *,
+	.vw-stage *::before,
+	.vw-stage *::after {
+		animation-duration: 1ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 1ms !important;
+		animation-delay: 0ms !important;
+		transition-delay: 0ms !important;
+	}
 }

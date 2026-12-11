@@ -9,9 +9,15 @@
     "dev:vault": "node esbuild.config.mjs --vault",
     "build": "tsc --noEmit && node esbuild.config.mjs production",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "preview": "esbuild scripts/preview/main.ts --bundle --outfile=scripts/preview/preview.js"
   },
-  "keywords": ["obsidian", "plugin", "wrapped", "year-in-review"],
+  "keywords": [
+    "obsidian",
+    "plugin",
+    "wrapped",
+    "year-in-review"
+  ],
   "author": "Kayne Lee",
   "license": "MIT",
   "devDependencies": {

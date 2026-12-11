@@ -1,5 +1,6 @@
 import { Modal, Notice, Plugin } from "obsidian";
 import { StatsService } from "./stats/service";
+import { WrappedModal } from "./viewer/WrappedModal";
 import { DEFAULT_SETTINGS, VaultWrappedSettingTab, type VaultWrappedSettings } from "./settings";
 import { isWrappedSeason, wrappedYear } from "./year";
 
@@ -39,7 +40,7 @@ export default class VaultWrappedPlugin extends Plugin {
 	}
 
 	openWrapped() {
-		new PlaceholderModal(this).open();
+		new WrappedModal(this, wrappedYear()).open();
 	}
 
 	async loadSettings() {
@@ -49,24 +50,6 @@ export default class VaultWrappedPlugin extends Plugin {
 	async saveSettings() {
 		await this.saveData(this.settings);
 		this.stats?.invalidate();
-	}
-}
-
-/** Stand-in until the story viewer lands (roadmap PR 3). */
-class PlaceholderModal extends Modal {
-	constructor(private plugin: VaultWrappedPlugin) {
-		super(plugin.app);
-	}
-
-	onOpen() {
-		this.titleEl.setText(`Your ${wrappedYear()} Wrapped`);
-		this.contentEl.createEl("p", {
-			text: `${this.app.vault.getMarkdownFiles().length} notes found. The cards are on their way.`,
-		});
-	}
-
-	onClose() {
-		this.contentEl.empty();
 	}
 }
 
