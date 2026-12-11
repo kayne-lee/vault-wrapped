@@ -5,7 +5,8 @@
 // Drives your installed Google Chrome headlessly (no browser download), plays
 // the story with sample stats, captures frames over the DevTools screencast,
 // and encodes them to MP4 inside Chrome with WebCodecs (no ffmpeg needed).
-// Writes marketing/year-in-notes-demo.mp4 and docs/images/*.png.
+// Writes marketing/year-in-notes-demo.mp4, its thumbnail
+// (marketing/year-in-notes-thumbnail.png, the end slide) and docs/images/*.png.
 import { createServer } from "node:http";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
@@ -77,6 +78,15 @@ try {
 	await cdp.send("Page.stopScreencast");
 	console.log(`captured ${frames.length} frames`);
 
+	// Thumbnail: the settled end slide. It's also the video's first frame, so
+	// apps that use frame one as the cover show it.
+	await sleep(400);
+	const thumb = await page.screenshot({ type: "png" });
+	await mkdir("marketing", { recursive: true });
+	await writeFile("marketing/year-in-notes-thumbnail.png", thumb);
+	const thumbJpeg = (await page.screenshot({ type: "jpeg", quality: 95 })).toString("base64");
+	console.log("marketing/year-in-notes-thumbnail.png");
+
 	// Resample to a constant 30 fps: each output frame shows the latest capture.
 	const t0 = frames[0].t;
 	const duration = frames.at(-1).t - t0 + 0.5;
@@ -93,13 +103,13 @@ try {
 	await enc.goto(`${base}/scripts/demo/encoder.html`);
 	await enc.waitForFunction(() => "encoder" in window);
 	const codec = await enc.evaluate(([w, h]) => window.encoder.start(w, h), [W, H]);
+	await enc.evaluate(([d, n]) => window.encoder.add(d, n), [thumbJpeg, 1]);
 	for (let i = 0; i < frames.length; i++) {
 		if (counts[i]) await enc.evaluate(([d, n]) => window.encoder.add(d, n), [frames[i].data, counts[i]]);
 	}
 	const mp4 = Buffer.from(await enc.evaluate(() => window.encoder.finish()), "base64");
-	await mkdir("marketing", { recursive: true });
 	await writeFile("marketing/year-in-notes-demo.mp4", mp4);
-	console.log(`marketing/year-in-notes-demo.mp4 (${codec}, ${(total / FPS).toFixed(1)} s, ${(mp4.length / 1e6).toFixed(1)} MB, ${(frames.length / duration).toFixed(0)} captured fps)`);
+	console.log(`marketing/year-in-notes-demo.mp4 (${codec}, ${((total + 1) / FPS).toFixed(1)} s, ${(mp4.length / 1e6).toFixed(1)} MB, ${(frames.length / duration).toFixed(0)} captured fps)`);
 } finally {
 	await browser.close();
 	server.close();
