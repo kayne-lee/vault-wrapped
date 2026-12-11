@@ -1,11 +1,13 @@
 /**
  * Design preview: renders every card with sample stats in a plain browser.
  * `npm run preview` builds it; open scripts/preview/index.html.
+ * ?mode=story (default) plays the real story; ?mode=gallery shows every card.
  */
 import "./shim";
 import type { VaultWrappedSettings } from "../../src/settings";
 import type { ArchetypeId, VaultStats } from "../../src/stats/types";
-import { CARDS, CHAPTERS } from "../../src/viewer/cards";
+import { CARDS } from "../../src/viewer/cards";
+import { mountCard, StoryPlayer } from "../../src/viewer/player";
 import { ARCHETYPES } from "../../src/viewer/copy";
 
 const params = new URLSearchParams(location.search);
@@ -48,26 +50,49 @@ const stats: VaultStats = {
 
 const settings: VaultWrappedSettings = { excludedFolders: [], hideTitlesInExports: true, roasts: true, format: "story", ribbonAllYear: false };
 const ctx = { stats, settings };
+const mode = params.get("mode") ?? "story";
 const grid = document.getElementById("grid")!;
-const variants = [...CARDS.filter((c) => c.id !== "empty"), CARDS.find((c) => c.id === "personality")!];
-variants.forEach((def, n) => {
-	const revealed = def.id === "personality" && n === variants.length - 1;
+
+if (mode === "story") {
+	// The real player, full size: click, or use arrow keys / Space / Enter.
+	grid.classList.add("is-story");
 	const stage = document.createElement("div");
 	stage.className = "vw-stage";
 	grid.appendChild(stage);
-	const palette = def.palette?.(ctx) ?? CHAPTERS[def.chapter as keyof typeof CHAPTERS];
-	const card = stage.createDiv({ cls: `vw-card vw-card-${def.id}` });
-	for (const [k, v] of Object.entries({ bg: palette.bg, bg2: palette.bg2, ink: palette.ink, accent: palette.accent })) card.style.setProperty(`--vw-${k}`, v);
-	if (def.chapter !== "intro" && def.chapter !== "outro") card.createDiv({ cls: "vw-chapter", text: palette.label });
-	const body = card.createDiv({ cls: "vw-body" });
-	const mounted = def.render(body, ctx);
-	if (revealed) {
-		mounted?.onTap?.();
-		card.addClass("is-revealed");
-	}
-	card.createDiv({ cls: "vw-footer", text: "Vault Wrapped for Obsidian" });
-});
+	let player: StoryPlayer;
+	const start = () => {
+		player?.destroy();
+		stage.replaceChildren();
+		player = new StoryPlayer(stage, ctx, start);
+	};
+	start();
+	window.addEventListener("keydown", (e) => {
+		if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") player.next();
+		else if (e.key === "ArrowLeft") player.prev();
+		else return;
+		e.preventDefault();
+	});
+} else {
+	// Every card at once; click one to replay its animation.
+	const variants = [...CARDS.filter((c) => c.id !== "empty"), CARDS.find((c) => c.id === "personality")!];
+	variants.forEach((def, n) => {
+		const revealed = def.id === "personality" && n === variants.length - 1;
+		const stage = document.createElement("div");
+		stage.className = "vw-stage";
+		grid.appendChild(stage);
+		const play = () => {
+			stage.replaceChildren();
+			const { mounted } = mountCard(stage, def, ctx);
+			if (revealed) mounted?.onTap?.();
+		};
+		stage.addEventListener("click", play);
+		play();
+	});
+}
 
 const picker = document.getElementById("archetype") as HTMLSelectElement;
 for (const [id, a] of Object.entries(ARCHETYPES)) picker.add(new Option(a.name, id, false, id === archetype));
-picker.onchange = () => (location.search = `?archetype=${picker.value}`);
+picker.onchange = () => {
+	params.set("archetype", picker.value);
+	location.search = params.toString();
+};
