@@ -263,7 +263,7 @@ export const CARDS: CardDef[] = [
 			front.createDiv({ cls: "vw-archetype", text: a.name });
 			const after = el.createDiv({ cls: "vw-after" });
 			line(after, a.tagline, "vw-tagline");
-			line(after, `With a hint of ${b.name} ${b.glyph}`, "vw-line vw-hint-of");
+			line(after, `With a hint of ${b.name}\u00A0${b.glyph}`, "vw-line vw-hint-of");
 			line(after, `Picked ${primary.reason}.`, "vw-why");
 
 			if (isStatic()) {

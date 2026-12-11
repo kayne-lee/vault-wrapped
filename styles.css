@@ -58,6 +58,8 @@
 	height: min(92vh, calc(92vw * 16 / 9));
 	aspect-ratio: 9 / 16;
 	container-type: size;
+	/* Own stacking context, so a leaving card (z-index: -1) stays inside the stage. */
+	isolation: isolate;
 	font-family: var(--vw-font);
 	user-select: none;
 	cursor: pointer;
@@ -769,8 +771,8 @@
 }
 
 .vw-doodle-2 {
-	bottom: 13cqh;
-	right: 22cqw;
+	bottom: 5cqh;
+	right: 9cqw;
 	font-size: 4cqh;
 	animation-duration: 6.4s;
 	animation-delay: -1s;

@@ -1,0 +1,30 @@
+name: A stat looks wrong
+description: A number or card in your Wrapped doesn't match your vault
+labels: ["stats"]
+body:
+  - type: input
+    id: card
+    attributes:
+      label: Which card?
+      placeholder: e.g. Peak writing hour
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it shows, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup
+      description: Obsidian version, OS, roughly how many notes, and whether you sync (iCloud, Obsidian Sync, git…). Sync tools often reset file dates.
+  - type: textarea
+    id: stats
+    attributes:
+      label: Raw stats (optional)
+      description: |
+        Run "Vault Wrapped: Show raw stats (debug)" and paste the relevant part.
+        Heads up: it includes the titles of your top notes, so trim anything you'd rather not share.
+      render: json
