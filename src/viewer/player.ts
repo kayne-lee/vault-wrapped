@@ -57,12 +57,25 @@ export class StoryPlayer {
 		private stage: HTMLElement,
 		private ctx: CardCtx,
 		private onEnd: () => void,
+		private onChange?: (def: CardDef, index: number) => void,
 	) {
 		this.cards = visibleCards(ctx);
 		this.bars = stage.createDiv({ cls: "vw-bars" });
 		this.cards.forEach(() => this.bars.createDiv({ cls: "vw-bar" }).createDiv({ cls: "vw-bar-fill" }));
 		stage.addEventListener("click", this.onClick);
 		this.show(0, 1);
+	}
+
+	get currentCard(): CardDef {
+		return this.cards[this.index];
+	}
+
+	get currentIndex(): number {
+		return this.index;
+	}
+
+	get allCards(): CardDef[] {
+		return this.cards;
 	}
 
 	destroy() {
@@ -101,6 +114,7 @@ export class StoryPlayer {
 		});
 
 		this.current = mountCard(this.stage, def, this.ctx);
+		this.onChange?.(def, i);
 		const { card } = this.current;
 		this.stage.style.setProperty("--vw-ink", paletteFor(def, this.ctx).ink);
 

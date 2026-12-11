@@ -1,4 +1,4 @@
-import type { ArchetypeId } from "../stats/types";
+import type { ArchetypeId, VaultStats } from "../stats/types";
 
 export const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 
@@ -75,3 +75,14 @@ export const ARCHETYPES: Record<ArchetypeId, Archetype> = {
 	"chaos-goblin": { name: "The Chaos Goblin", glyph: "👹", color: "#7DBA1F", ink: "#142000", tagline: "Untitled, unlinked, unbothered." },
 	scholar: { name: "The Scholar", glyph: "🎓", color: "#A33A3A", ink: "#FFFFFF", tagline: "Long notes, headings, more notes." },
 };
+
+/** Suggested post text for sharing. Only headline numbers, never titles. */
+export function sharePost(stats: VaultStats): string {
+	const a = ARCHETYPES[stats.personality.primary.id];
+	const lines = [`My ${stats.year} in Obsidian 📓`, ""];
+	if (stats.totals.wordsThisYear > 0) lines.push(`✍️ ${fmt(stats.totals.wordsThisYear)} words`);
+	if (stats.totals.notesBorn > 0) lines.push(`🌱 ${fmt(stats.totals.notesBorn)} new notes`);
+	if (stats.streak.longest >= 2) lines.push(`🔥 ${stats.streak.longest}-day streak`);
+	lines.push(`${a.glyph} ${a.name}`, "", "#VaultWrapped");
+	return lines.join("\n");
+}

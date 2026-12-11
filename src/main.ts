@@ -1,5 +1,7 @@
 import { Modal, Notice, Plugin } from "obsidian";
+import { saveAll } from "./share";
 import { StatsService } from "./stats/service";
+import { visibleCards } from "./viewer/cards";
 import { WrappedModal } from "./viewer/WrappedModal";
 import { DEFAULT_SETTINGS, VaultWrappedSettingTab, type VaultWrappedSettings } from "./settings";
 import { isWrappedSeason, wrappedYear } from "./year";
@@ -17,6 +19,12 @@ export default class VaultWrappedPlugin extends Plugin {
 			id: "open",
 			name: `Open my ${wrappedYear()} Wrapped`,
 			callback: () => this.openWrapped(),
+		});
+
+		this.addCommand({
+			id: "save-all",
+			name: `Save my ${wrappedYear()} Wrapped as images`,
+			callback: () => void this.saveAllImages(),
 		});
 
 		this.addCommand({
@@ -41,6 +49,19 @@ export default class VaultWrappedPlugin extends Plugin {
 
 	openWrapped() {
 		new WrappedModal(this, wrappedYear()).open();
+	}
+
+	async saveAllImages() {
+		try {
+			const year = wrappedYear();
+			const stats = await this.stats.get(year);
+			const ctx = { stats, settings: this.settings };
+			const n = await saveAll(this.app, ctx, visibleCards(ctx), this.settings.format, this.settings.hideTitlesInExports);
+			new Notice(`Saved ${n} images to Wrapped ${year}/`);
+		} catch (e) {
+			console.error("[vault-wrapped]", e);
+			new Notice("Couldn't save the images. Check the developer console for details.");
+		}
 	}
 
 	async loadSettings() {

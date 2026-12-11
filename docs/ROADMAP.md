@@ -19,9 +19,9 @@ Target dates follow the [PRD](PRD.md) §10 launch plan. ✅ = merged, 🚧 = PR 
 
 | # | PR | Notes |
 |---|---|---|
-| 4 | **Export** — Save image / Copy image per card with `html-to-image`, 1080×1920 and 1080×1350 formats, footer mark, saved into `Wrapped 2026/` | The growth loop |
+| 4 🚧 | **Export** — Save image / Copy image per card with `html-to-image`, 1080×1920 and 1080×1350 formats, footer mark, saved into `Wrapped 2026/` | The growth loop |
 | 5 | **Privacy** — "Hide note titles" (on by default for exports), secret-word filter, "No roasts" toggle | Must land before any public release |
-| 6 | **Summary collage + finale** — 1080×1350 collage, "Share your Wrapped" copy, "See you in 2027" + Set a goal note | The card people post |
+| 6 🚧 | **Summary collage + finale** — 1080×1350 collage, "Share your Wrapped" copy, "See you in 2027" + Set a goal note | The card people post |
 
 ## Milestone 3: Beta release (Dec 17–18)
 

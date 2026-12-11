@@ -17,5 +17,6 @@ P.setText = function (this: HTMLElement, t: string) { this.textContent = t; };
 P.addClass = function (this: HTMLElement, c: string) { this.classList.add(c); };
 P.toggleClass = function (this: HTMLElement, c: string, on: boolean) { this.classList.toggle(c, on); };
 P.setAttr = function (this: HTMLElement, k: string, v: string) { this.setAttribute(k, v); };
+P.removeClass = function (this: HTMLElement, c: string) { this.classList.remove(c); };
 P.empty = function (this: HTMLElement) { this.replaceChildren(); };
 (window as unknown as Record<string, unknown>).createSpan = () => document.createElement("span");

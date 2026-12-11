@@ -32,10 +32,21 @@
 
 .vw-content.modal-content {
 	display: flex;
+	flex-direction: column;
 	align-items: center;
 	justify-content: center;
+	gap: 2vh;
 	width: 100%;
 	height: 100%;
+}
+
+/* Leave room under the card for the action bar. */
+.vw-content .vw-stage {
+	height: min(84vh, calc(92vw * 16 / 9));
+}
+
+.vw-content .vw-stage.vw-format-feed {
+	height: min(80vh, calc(92vw * 5 / 4));
 }
 
 /* ---------- Stage: the phone-shaped frame ---------- */
@@ -1171,6 +1182,247 @@
 	40% {
 		transform: scale(1.08);
 	}
+}
+
+/* ==========================================================================
+   Sharing
+   ========================================================================== */
+
+/* ---------- Action bar under the card ---------- */
+
+.vw-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	font-family: "Avenir Next", "Segoe UI Variable Display", "Segoe UI", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+}
+
+.vw-actions .vw-action {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: auto;
+	padding: 8px 14px;
+	border-radius: 999px;
+	border: 2px solid #1a1433;
+	background: #f3f0ff;
+	color: #1a1433;
+	font-weight: 800;
+	font-size: 14px;
+	box-shadow: 3px 3px 0 #1a1433;
+	cursor: pointer;
+	transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.vw-actions .vw-action:hover {
+	transform: translate(-1px, -1px);
+	box-shadow: 4px 4px 0 #1a1433;
+}
+
+.vw-actions .vw-action:active {
+	transform: translate(2px, 2px);
+	box-shadow: 1px 1px 0 #1a1433;
+}
+
+.vw-actions .vw-action:focus-visible {
+	outline: 3px solid #ffd23f;
+	outline-offset: 2px;
+}
+
+.vw-actions .vw-action-primary {
+	background: #ffd23f;
+	animation: vw-bob-btn 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes vw-bob-btn {
+	to {
+		transform: translateY(-3px) rotate(-1deg);
+	}
+}
+
+.vw-action.is-hidden {
+	display: none;
+}
+
+.vw-action.is-busy {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+.vw-action-icon {
+	display: inline-flex;
+}
+
+.vw-action-icon svg {
+	width: 16px;
+	height: 16px;
+	stroke-width: 2.5px;
+}
+
+.vw-privacy {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: #f3f0ff;
+	font-size: 13px;
+	font-weight: 700;
+	cursor: pointer;
+	opacity: 0.85;
+}
+
+/* ---------- Summary collage ---------- */
+
+.vw-card-summary {
+	justify-content: center;
+	gap: 2.6cqh;
+}
+
+.vw-summary-title {
+	font-size: 6.4cqh;
+	font-weight: 900;
+	letter-spacing: -0.04em;
+	line-height: 0.95;
+	color: #fff;
+	-webkit-text-stroke: var(--vw-outline) #1a1433;
+	paint-order: stroke fill;
+	text-shadow: 0.7cqh 0.7cqh 0 #1a1433;
+}
+
+.vw-summary-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2.2cqw;
+}
+
+.vw-tile-card {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 0.6cqh;
+	min-width: 0;
+	padding: 1.6cqh 3cqw 1.8cqh;
+	border-radius: 2cqh;
+	border: var(--vw-outline) solid #1a1433;
+	box-shadow: 0.7cqh 0.7cqh 0 #1a1433;
+	color: #fff;
+	transform: rotate(var(--tilt, 0deg));
+	animation: vw-tile-in 480ms calc(300ms + var(--i) * 130ms) cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes vw-tile-in {
+	from {
+		transform: scale(0.3) rotate(-14deg);
+		opacity: 0;
+	}
+}
+
+.vw-tile-card.is-wide {
+	grid-column: span 2;
+}
+
+.vw-tile-label {
+	font-size: 1.9cqh;
+	font-weight: 800;
+	opacity: 0.85;
+}
+
+.vw-tile-value {
+	font-size: 3.9cqh;
+	font-weight: 900;
+	letter-spacing: -0.03em;
+	line-height: 1;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow-wrap: anywhere;
+}
+
+.vw-tile-card.is-grape {
+	background: #6c3cf0;
+}
+
+.vw-tile-card.is-tangerine {
+	background: #ff8a2a;
+	color: #231433;
+}
+
+.vw-tile-card.is-lagoon {
+	background: #2bd1be;
+	color: #062a2c;
+}
+
+.vw-tile-card.is-bubblegum {
+	background: #ff5c96;
+	color: #2a0a1a;
+}
+
+.vw-tile-card.is-paper {
+	background: #fff;
+	color: #1a1433;
+}
+
+.vw-tile-card.is-archetype {
+	background: var(--vw-arch);
+	color: var(--vw-arch-ink);
+}
+
+.vw-tile-card.is-archetype .vw-tile-value {
+	font-size: 4.6cqh;
+}
+
+/* ---------- Off-screen export ---------- */
+
+.vw-export-host {
+	position: fixed;
+	left: -100000px;
+	top: 0;
+	pointer-events: none;
+}
+
+.vw-stage.vw-export {
+	aspect-ratio: auto;
+	cursor: default;
+}
+
+.vw-export *,
+.vw-export *::before,
+.vw-export *::after {
+	animation: none !important;
+	transition: none !important;
+}
+
+.vw-export .vw-card {
+	border-radius: 0;
+}
+
+/* Draw the personality card face-up and flat: 3D flips don't survive export. */
+.vw-stage.vw-export .vw-card .vw-flip-back {
+	display: none;
+}
+
+.vw-stage.vw-export .vw-card .vw-flip-inner,
+.vw-stage.vw-export .vw-card .vw-flip-front {
+	transform: none;
+}
+
+.vw-export .vw-after {
+	opacity: 1;
+	transform: none;
+}
+
+/* Moving props and tap hints don't belong in a still image. */
+.vw-export .vw-pages,
+.vw-export .vw-hint,
+.vw-export .vw-confetti {
+	display: none;
+}
+
+.vw-export .vw-footer {
+	font-size: 2cqh;
+	opacity: 0.75;
 }
 
 /* ---------- Debug modal ---------- */
