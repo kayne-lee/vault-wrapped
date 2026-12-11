@@ -174,7 +174,11 @@ export const CARDS: CardDef[] = [
 				const bar = chart.createDiv({ cls: i === h ? "vw-hour is-peak" : "vw-hour" });
 				bar.style.setProperty("--h", String(Math.max(0.04, n / max)));
 				bar.style.setProperty("--i", String(i));
-				if (i === h) bar.createSpan({ cls: "vw-hour-glyph", text: h >= 6 && h < 18 ? "☀️" : "🌙" });
+				if (i === h) {
+					// Keep the sun/moon inside the card when the peak is at either end of the day.
+					const edge = i <= 1 ? " is-start" : i >= 22 ? " is-end" : "";
+					bar.createSpan({ cls: `vw-hour-glyph${edge}`, text: h >= 6 && h < 18 ? "☀️" : "🌙" });
+				}
 			});
 			const axis = el.createDiv({ cls: "vw-hours-axis" });
 			for (const t of ["12a", "6a", "12p", "6p", ""]) axis.createSpan({ text: t });

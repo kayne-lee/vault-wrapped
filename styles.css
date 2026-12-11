@@ -282,7 +282,8 @@
 	align-items: flex-end;
 	gap: 0.5cqw;
 	height: 16cqh;
-	margin-top: 1cqh;
+	/* Room for the sun/moon that sits on the (always full-height) peak bar. */
+	margin-top: 6cqh;
 }
 
 .vw-hour {
@@ -1018,6 +1019,17 @@
 	animation:
 		vw-drop-short 600ms 1.2s cubic-bezier(0.25, 1.7, 0.45, 1) both,
 		vw-float 2.6s 1.8s ease-in-out infinite alternate;
+}
+
+.vw-hour-glyph.is-start {
+	left: 0;
+	translate: 0 0;
+}
+
+.vw-hour-glyph.is-end {
+	left: auto;
+	right: 0;
+	translate: 0 0;
 }
 
 @keyframes vw-drop-short {

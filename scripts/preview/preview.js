@@ -288,14 +288,19 @@
       render(el, { stats: stats2 }) {
         const h = stats2.peakHour ?? 0;
         kicker(el, "Your peak writing hour");
-        el.createDiv({ cls: "vw-big vw-stamp" }).createSpan({ cls: "vw-big-num", text: hourLabel(h) });
+        const label = hourLabel(h);
+        const big = el.createDiv({ cls: "vw-big vw-stamp" }).createSpan({ cls: "vw-big-num", text: label });
+        big.style.setProperty("--len", String(Math.max(3, label.length)));
         const chart = el.createDiv({ cls: "vw-hours", attr: { "aria-hidden": "true" } });
         const max = Math.max(...stats2.byHour, 1);
         stats2.byHour.forEach((n, i) => {
           const bar = chart.createDiv({ cls: i === h ? "vw-hour is-peak" : "vw-hour" });
           bar.style.setProperty("--h", String(Math.max(0.04, n / max)));
           bar.style.setProperty("--i", String(i));
-          if (i === h) bar.createSpan({ cls: "vw-hour-glyph", text: h >= 6 && h < 18 ? "\u2600\uFE0F" : "\u{1F319}" });
+          if (i === h) {
+            const edge = i <= 1 ? " is-start" : i >= 22 ? " is-end" : "";
+            bar.createSpan({ cls: `vw-hour-glyph${edge}`, text: h >= 6 && h < 18 ? "\u2600\uFE0F" : "\u{1F319}" });
+          }
         });
         const axis = el.createDiv({ cls: "vw-hours-axis" });
         for (const t of ["12a", "6a", "12p", "6p", ""]) axis.createSpan({ text: t });
@@ -522,15 +527,16 @@
   // scripts/preview/main.ts
   var params = new URLSearchParams(location.search);
   var archetype = params.get("archetype") ?? "midnight-thinker";
+  var peakHour = Number(params.get("hour") ?? 23);
   var stats = {
     year: 2026,
     generatedAt: Date.now(),
     totals: { notes: 2140, notesBorn: 612, notesBornPerDay: 1.7, wordsThisYear: 184203, vaultBytes: 38e6, attachments: 1204, pastedImages: 980 },
     streak: { longest: 47, start: "2026-02-03", end: "2026-03-21", dailyNotesThisYear: 201 },
-    byHour: [8, 4, 2, 1, 0, 0, 1, 3, 9, 14, 18, 15, 10, 12, 16, 14, 13, 11, 15, 22, 28, 35, 44, 51],
+    byHour: [8, 4, 2, 1, 0, 0, 1, 3, 9, 14, 18, 15, 10, 12, 16, 14, 13, 11, 15, 22, 28, 35, 44, 51].map((n, i) => i === peakHour ? 60 : n),
     byWeekday: [90, 80, 85, 88, 92, 70, 107],
     byMonth: [40, 52, 61, 48, 44, 39, 30, 35, 50, 77, 70, 66],
-    peakHour: 23,
+    peakHour,
     peakWeekday: 0,
     peakMonth: 9,
     activeDays: 240,
