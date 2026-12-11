@@ -126,7 +126,10 @@ export const CARDS: CardDef[] = [
 		render(el, { stats }) {
 			const h = stats.peakHour ?? 0;
 			kicker(el, "Your peak writing hour");
-			el.createDiv({ cls: "vw-big vw-stamp" }).createSpan({ cls: "vw-big-num", text: hourLabel(h) });
+			const label = hourLabel(h);
+			const big = el.createDiv({ cls: "vw-big vw-stamp" }).createSpan({ cls: "vw-big-num", text: label });
+			// Shrink long labels ("Midnight") to fit, like long numbers do.
+			big.style.setProperty("--len", String(Math.max(3, label.length)));
 			const chart = el.createDiv({ cls: "vw-hours", attr: { "aria-hidden": "true" } });
 			const max = Math.max(...stats.byHour, 1);
 			stats.byHour.forEach((n, i) => {
